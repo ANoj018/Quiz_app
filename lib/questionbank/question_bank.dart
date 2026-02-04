@@ -1,19 +1,19 @@
 class QuestionModel {
-  final String question;
-  final List<String> options;
-  final String correctAnswer;
-
-  QuestionModel({
+  const QuestionModel({
     required this.question,
     required this.options,
     required this.correctAnswer,
   });
+
+  final String question;
+  final List<String> options;
+  final String correctAnswer;
 }
 
 final List<QuestionModel> allQuestions = [
   QuestionModel(
     question: "What is the capital of France?",
-    options: ["London", "Berlin", "Paris", "Madrid"],
+    options: ["Paris", "Berlin", "London", "Madrid"],
     correctAnswer: "Paris",
   ),
   QuestionModel(

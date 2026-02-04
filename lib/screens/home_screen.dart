@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:quiz_game/question_bank.dart';
+import 'package:quiz_game/result_page.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,7 +15,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final totalSeconds = 30;
   int currentSeconds = 0;
-  double _progress = 5 / 30;
+  int score = 0;
 
   int currentQuestion = 1;
   final totalQuestion = 20;
@@ -32,16 +33,54 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // List<String> label = ['a', 'b', 'c', 'd'];
 
-  startTimer() {
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      currentSeconds++;
-      setState(() {});
+  void startTimer() {
+    _timer?.cancel();
 
-      if (currentSeconds >= 30) {
-        currentSeconds = 0;
-        currentQuestion++;
+    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (currentQuestion > allQuestions.length) {
+        _timer?.cancel();
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => ResultPage(score: score)),
+        );
+        return;
+      } else {
+        if (currentSeconds < totalSeconds) {
+          currentSeconds++;
+        } else {
+          currentSeconds = 0;
+          if (currentQuestion >= allQuestions.length) {
+            _timer?.cancel();
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => ResultPage(score: score)),
+            );
+            return;
+          }
+          currentQuestion++;
+        }
+        setState(() {});
       }
     });
+  }
+
+  Future changeQuestion() async {
+    currentSeconds = 0;
+
+    if (currentQuestion < allQuestions.length) {
+      startTimer();
+      currentQuestion++;
+    } else {
+      await Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => ResultPage(score: score)),
+      );
+
+      currentQuestion = 1;
+      currentSeconds = 0;
+    }
+
+    setState(() {});
   }
 
   @override
@@ -51,6 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -130,27 +170,66 @@ class _HomeScreenState extends State<HomeScreen> {
               AnswerCard(
                 label: 'a',
                 onTap: () {
-                  currentQuestion++;
-                  setState(() {});
+                  String correctAnswer =
+                      allQuestions[currentQuestion - 1].correctAnswer;
+                  String selectedAnswer =
+                      allQuestions[currentQuestion - 1].options[0];
+                  if (correctAnswer == selectedAnswer) {
+                    score++;
+                  }
+
+                  changeQuestion();
+                  // setState(() {});
                 },
+                backgroundcolor: Color(0xfffFDD6D9),
                 child: Text(allQuestions[currentQuestion - 1].options[0]),
               ),
               SizedBox(height: 15),
               AnswerCard(
                 label: 'b',
-                onTap: () {},
+                onTap: () {
+                  String correctAnswer =
+                      allQuestions[currentQuestion - 1].correctAnswer;
+                  String selectedAnswer =
+                      allQuestions[currentQuestion - 1].options[1];
+                  if (correctAnswer == selectedAnswer) {
+                    score++;
+                  }
+                  changeQuestion();
+                },
+                backgroundcolor: Color(0xfffD5D0EA),
                 child: Text(allQuestions[currentQuestion - 1].options[1]),
               ),
               SizedBox(height: 15),
               AnswerCard(
                 label: 'c',
-                onTap: () {},
+                onTap: () {
+                  String correctAnswer =
+                      allQuestions[currentQuestion - 1].correctAnswer;
+                  String selectedAnswer =
+                      allQuestions[currentQuestion - 1].options[2];
+                  if (correctAnswer == selectedAnswer) {
+                    score++;
+                  }
+                  changeQuestion();
+                },
+                backgroundcolor: Color(0xfffF0D0EF),
                 child: Text(allQuestions[currentQuestion - 1].options[2]),
               ),
               SizedBox(height: 15),
               AnswerCard(
                 label: 'd',
-                onTap: () {},
+                onTap: () {
+                  String correctAnswer =
+                      allQuestions[currentQuestion - 1].correctAnswer;
+                  String selectedAnswer =
+                      allQuestions[currentQuestion - 1].options[3];
+                  if (correctAnswer == selectedAnswer) {
+                    score++;
+                  }
+                  changeQuestion();
+                },
+                backgroundcolor: Color(0xfffFBF3DD),
                 child: Text(allQuestions[currentQuestion - 1].options[3]),
               ),
               SizedBox(height: 15),
@@ -181,14 +260,14 @@ class AnswerCard extends StatelessWidget {
     super.key,
     required this.label,
     required this.child,
-    required this.onTap,
+    this.onTap,
     this.backgroundcolor,
   });
 
   final String label;
   final Widget child;
   final Color? backgroundcolor;
-  final void Function() onTap;
+  final void Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -213,14 +292,15 @@ class AnswerCard extends StatelessWidget {
   }
 }
 
-class OptionsModel {
-  const OptionsModel({
-    required this.label,
-    required this.answer,
-    this.color = Colors.purpleAccent,
-  });
-
-  final String label;
-  final String answer;
-  final Color color;
-}
+//
+// class OptionsModel {
+//   const OptionsModel({
+//     required this.label,
+//     required this.answer,
+//     this.color = Colors.purpleAccent,
+//   });
+//
+//   final String label;
+//   final String answer;
+//   final Color color;
+// }
