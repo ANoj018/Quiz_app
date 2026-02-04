@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:quiz_game/home_screen.dart';
+import 'package:quiz_game/questionbank/question_bank.dart';
+import 'package:quiz_game/screens/home_screen.dart';
 
 class ResultPage extends StatefulWidget {
   const ResultPage({required this.score, super.key});
@@ -16,7 +17,7 @@ class _ResultPageState extends State<ResultPage> {
   @override
   void initState() {
     super.initState();
-    percentage = (widget.score / 20) * 100;
+    percentage = (widget.score / allQuestions.length) * 100;
   }
 
   @override

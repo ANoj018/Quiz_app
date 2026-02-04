@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:quiz_game/question_bank.dart';
-import 'package:quiz_game/result_page.dart';
+import 'package:quiz_game/questionbank/question_bank.dart';
+import 'package:quiz_game/screens/result_page.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -20,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int currentQuestion = 1;
   final totalQuestion = 20;
 
-  int QuestionModel = 0;
+  int questionModel = 0;
 
   Timer? _timer;
 
